@@ -1,0 +1,1526 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BridgeNorth — Connecting the Nordic Startup Ecosystem</title>
+<meta name="description" content="BridgeNorth is the go-to strategic advisory and partnership platform for Nordic startup ecosystem connections, sponsorship strategy, and ecosystem collaborations across the Nordics and Europe.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --primary: #0F4C81;
+    --primary-dark: #0a3560;
+    --primary-light: #1a5f9e;
+    --secondary: #00C2A8;
+    --secondary-dark: #00a08a;
+    --white: #ffffff;
+    --off-white: #f7f9fc;
+    --light-gray: #eef2f7;
+    --text: #1a2332;
+    --text-muted: #5a6a7e;
+    --border: #d8e3ef;
+    --gradient: linear-gradient(135deg, #0F4C81 0%, #1a6eb5 50%, #00C2A8 100%);
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text);
+    background: var(--white);
+    line-height: 1.6;
+    font-size: 16px;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Playfair Display', serif;
+    line-height: 1.2;
+  }
+
+  /* ===== NAV ===== */
+  nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--border);
+    padding: 0 24px;
+  }
+
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 68px;
+  }
+
+  .nav-logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    text-decoration: none;
+  }
+
+  .nav-logo-mark {
+    width: 38px;
+    height: 38px;
+    background: var(--gradient);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 18px;
+    color: white;
+    font-weight: 700;
+    font-family: 'Playfair Display', serif;
+  }
+
+  .nav-logo-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--primary);
+    letter-spacing: -0.3px;
+  }
+
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;
+    list-style: none;
+  }
+
+  .nav-links a {
+    text-decoration: none;
+    color: var(--text-muted);
+    font-size: 14px;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .nav-links a:hover { color: var(--primary); }
+
+  .nav-cta {
+    background: var(--primary);
+    color: var(--white) !important;
+    padding: 9px 20px !important;
+    border-radius: 8px;
+    font-weight: 600 !important;
+    transition: background 0.2s !important;
+  }
+
+  .nav-cta:hover { background: var(--primary-dark) !important; color: white !important; }
+
+  .nav-toggle {
+    display: none;
+    background: none;
+    border: none;
+    cursor: pointer;
+    flex-direction: column;
+    gap: 5px;
+    padding: 4px;
+  }
+
+  .nav-toggle span {
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: var(--primary);
+    border-radius: 2px;
+    transition: all 0.3s;
+  }
+
+  /* ===== HERO ===== */
+  .hero {
+    background: var(--primary);
+    background-image: linear-gradient(135deg, #0a3560 0%, #0F4C81 40%, #155fa0 70%, #007a90 100%);
+    color: var(--white);
+    padding: 100px 24px 80px;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -80px;
+    right: -80px;
+    width: 500px;
+    height: 500px;
+    background: radial-gradient(circle, rgba(0,194,168,0.15) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    bottom: -100px;
+    left: -100px;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(0,194,168,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .hero-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 60px;
+    align-items: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(0,194,168,0.15);
+    border: 1px solid rgba(0,194,168,0.4);
+    color: var(--secondary);
+    padding: 6px 14px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+    margin-bottom: 24px;
+  }
+
+  .hero h1 {
+    font-size: clamp(36px, 5vw, 58px);
+    font-weight: 800;
+    color: var(--white);
+    margin-bottom: 20px;
+    line-height: 1.1;
+  }
+
+  .hero h1 span {
+    color: var(--secondary);
+  }
+
+  .hero-sub {
+    font-size: 18px;
+    color: rgba(255,255,255,0.82);
+    margin-bottom: 36px;
+    line-height: 1.7;
+    max-width: 520px;
+  }
+
+  .hero-actions {
+    display: flex;
+    gap: 14px;
+    flex-wrap: wrap;
+    align-items: center;
+  }
+
+  .btn-primary {
+    background: var(--secondary);
+    color: var(--primary-dark);
+    font-weight: 700;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    display: inline-block;
+  }
+
+  .btn-primary:hover {
+    background: var(--secondary-dark);
+    transform: translateY(-1px);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--white);
+    font-weight: 600;
+    padding: 14px 28px;
+    border-radius: 10px;
+    text-decoration: none;
+    font-size: 15px;
+    border: 2px solid rgba(255,255,255,0.35);
+    cursor: pointer;
+    transition: border-color 0.2s, background 0.2s;
+    display: inline-block;
+  }
+
+  .btn-outline:hover {
+    border-color: rgba(255,255,255,0.7);
+    background: rgba(255,255,255,0.06);
+  }
+
+  .hero-visual {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .hero-card {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 16px;
+    padding: 20px 24px;
+    backdrop-filter: blur(8px);
+  }
+
+  .hero-card-label {
+    font-size: 11px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--secondary);
+    margin-bottom: 8px;
+  }
+
+  .hero-card-title {
+    font-size: 15px;
+    font-weight: 600;
+    color: white;
+    margin-bottom: 6px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .hero-card-desc {
+    font-size: 13px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.5;
+  }
+
+  .hero-card-row {
+    display: flex;
+    gap: 10px;
+  }
+
+  .hero-card-mini {
+    flex: 1;
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    border-radius: 12px;
+    padding: 16px;
+    text-align: center;
+  }
+
+  .hero-card-mini-icon {
+    font-size: 22px;
+    margin-bottom: 6px;
+  }
+
+  .hero-card-mini-label {
+    font-size: 12px;
+    color: rgba(255,255,255,0.7);
+    font-weight: 500;
+  }
+
+  /* ===== WHO WE SERVE ===== */
+  .audience {
+    background: var(--off-white);
+    padding: 72px 24px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .audience-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
+  }
+
+  .audience-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--secondary);
+    margin-bottom: 14px;
+  }
+
+  .audience h2 {
+    font-size: clamp(26px, 4vw, 36px);
+    color: var(--primary);
+    margin-bottom: 14px;
+  }
+
+  .audience-sub {
+    font-size: 16px;
+    color: var(--text-muted);
+    margin-bottom: 44px;
+    max-width: 600px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 16px;
+  }
+
+  .audience-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 24px 16px;
+    text-align: center;
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+
+  .audience-card:hover {
+    border-color: var(--secondary);
+    box-shadow: 0 4px 20px rgba(0,194,168,0.1);
+  }
+
+  .audience-icon {
+    font-size: 28px;
+    margin-bottom: 10px;
+  }
+
+  .audience-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: var(--primary);
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ===== METHODOLOGY ===== */
+  .methodology {
+    padding: 88px 24px;
+    background: var(--white);
+  }
+
+  .methodology-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--secondary);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .section-title {
+    font-size: clamp(28px, 4vw, 40px);
+    color: var(--primary);
+    margin-bottom: 16px;
+  }
+
+  .section-sub {
+    font-size: 17px;
+    color: var(--text-muted);
+    max-width: 620px;
+    line-height: 1.7;
+    margin-bottom: 56px;
+  }
+
+  .method-steps {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 28px;
+  }
+
+  .method-step {
+    position: relative;
+    padding: 32px;
+    border-radius: 18px;
+    border: 1px solid var(--border);
+    background: var(--white);
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .method-step:hover {
+    box-shadow: 0 8px 32px rgba(15,76,129,0.1);
+    transform: translateY(-2px);
+  }
+
+  .method-step-num {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    background: var(--primary);
+    color: white;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 700;
+    font-family: 'Inter', sans-serif;
+    margin-bottom: 16px;
+  }
+
+  .method-step h3 {
+    font-size: 19px;
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+  }
+
+  .method-step p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.6;
+  }
+
+  .method-step-accent {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 4px;
+    background: var(--gradient);
+    border-radius: 18px 18px 0 0;
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .method-step:hover .method-step-accent { opacity: 1; }
+
+  /* ===== FEATURES ===== */
+  .features {
+    padding: 88px 24px;
+    background: var(--off-white);
+  }
+
+  .features-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .features-header {
+    text-align: center;
+    margin-bottom: 56px;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+    gap: 24px;
+  }
+
+  .feature-card {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 32px;
+    transition: box-shadow 0.2s, transform 0.2s;
+  }
+
+  .feature-card:hover {
+    box-shadow: 0 8px 32px rgba(15,76,129,0.09);
+    transform: translateY(-2px);
+  }
+
+  .feature-icon {
+    font-size: 34px;
+    margin-bottom: 16px;
+    display: block;
+    line-height: 1;
+  }
+
+  .feature-card h3 {
+    font-size: 19px;
+    color: var(--primary);
+    margin-bottom: 10px;
+    font-family: 'Inter', sans-serif;
+    font-weight: 700;
+  }
+
+  .feature-card p {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.65;
+  }
+
+  /* ===== FOUNDER ===== */
+  .founder {
+    padding: 88px 24px;
+    background: var(--white);
+  }
+
+  .founder-inner {
+    max-width: 1000px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 1fr 2fr;
+    gap: 64px;
+    align-items: start;
+  }
+
+  .founder-visual {
+    position: relative;
+  }
+
+  .founder-avatar {
+    width: 100%;
+    aspect-ratio: 3/4;
+    background: linear-gradient(135deg, #0F4C81 0%, #00C2A8 100%);
+    border-radius: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 80px;
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .founder-avatar::after {
+    content: 'S';
+    font-family: 'Playfair Display', serif;
+    font-size: 120px;
+    font-weight: 800;
+    color: rgba(255,255,255,0.15);
+    position: absolute;
+    bottom: -20px;
+    right: -10px;
+    line-height: 1;
+  }
+
+  .founder-tag {
+    position: absolute;
+    bottom: -18px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: var(--secondary);
+    color: var(--primary-dark);
+    font-size: 12px;
+    font-weight: 700;
+    padding: 8px 18px;
+    border-radius: 100px;
+    white-space: nowrap;
+    box-shadow: 0 4px 12px rgba(0,194,168,0.3);
+  }
+
+  .founder-content {
+    padding-top: 8px;
+  }
+
+  .founder-content .section-label {
+    margin-bottom: 10px;
+  }
+
+  .founder-name {
+    font-size: clamp(30px, 4vw, 42px);
+    color: var(--primary);
+    margin-bottom: 8px;
+  }
+
+  .founder-role {
+    font-size: 15px;
+    color: var(--secondary);
+    font-weight: 600;
+    margin-bottom: 24px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .founder-bio {
+    font-size: 16px;
+    color: var(--text-muted);
+    line-height: 1.75;
+    margin-bottom: 20px;
+  }
+
+  .founder-bio strong {
+    color: var(--text);
+  }
+
+  .founder-pillars {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 28px;
+  }
+
+  .founder-pill {
+    background: var(--light-gray);
+    color: var(--primary);
+    font-size: 13px;
+    font-weight: 600;
+    padding: 7px 16px;
+    border-radius: 100px;
+    border: 1px solid var(--border);
+    font-family: 'Inter', sans-serif;
+  }
+
+  /* ===== FAQ ===== */
+  .faq {
+    padding: 88px 24px;
+    background: var(--off-white);
+  }
+
+  .faq-inner {
+    max-width: 800px;
+    margin: 0 auto;
+  }
+
+  .faq-header {
+    text-align: center;
+    margin-bottom: 52px;
+  }
+
+  .faq-item {
+    background: var(--white);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 12px;
+    overflow: hidden;
+  }
+
+  .faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 22px 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    cursor: pointer;
+    text-align: left;
+    font-size: 16px;
+    font-weight: 600;
+    color: var(--primary);
+    font-family: 'Inter', sans-serif;
+    gap: 16px;
+  }
+
+  .faq-question:hover { background: var(--off-white); }
+
+  .faq-chevron {
+    flex-shrink: 0;
+    width: 22px;
+    height: 22px;
+    background: var(--light-gray);
+    border-radius: 6px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: transform 0.25s, background 0.2s;
+    color: var(--primary);
+  }
+
+  .faq-item.open .faq-chevron {
+    transform: rotate(180deg);
+    background: var(--secondary);
+    color: white;
+  }
+
+  .faq-answer {
+    display: none;
+    padding: 0 24px 22px;
+    font-size: 15px;
+    color: var(--text-muted);
+    line-height: 1.7;
+  }
+
+  .faq-item.open .faq-answer { display: block; }
+
+  /* ===== CTA / CONTACT ===== */
+  .contact {
+    padding: 88px 24px;
+    background: var(--primary);
+    background-image: linear-gradient(135deg, #0a3560 0%, #0F4C81 50%, #0e6080 100%);
+    color: white;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .contact::before {
+    content: '';
+    position: absolute;
+    top: -120px;
+    right: -120px;
+    width: 600px;
+    height: 600px;
+    background: radial-gradient(circle, rgba(0,194,168,0.12) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .contact-inner {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+    position: relative;
+    z-index: 1;
+  }
+
+  .contact-label {
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    color: var(--secondary);
+    margin-bottom: 14px;
+    display: block;
+  }
+
+  .contact h2 {
+    font-size: clamp(30px, 5vw, 48px);
+    color: white;
+    margin-bottom: 16px;
+  }
+
+  .contact-sub {
+    font-size: 17px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 48px;
+    line-height: 1.7;
+  }
+
+  .contact-form {
+    background: rgba(255,255,255,0.06);
+    border: 1px solid rgba(255,255,255,0.14);
+    border-radius: 20px;
+    padding: 40px;
+    text-align: left;
+  }
+
+  .form-group {
+    margin-bottom: 18px;
+  }
+
+  .form-label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    color: rgba(255,255,255,0.8);
+    margin-bottom: 7px;
+    letter-spacing: 0.3px;
+  }
+
+  .form-input, .form-select, .form-textarea {
+    width: 100%;
+    padding: 12px 16px;
+    background: rgba(255,255,255,0.1);
+    border: 1px solid rgba(255,255,255,0.2);
+    border-radius: 10px;
+    color: white;
+    font-size: 15px;
+    font-family: 'Inter', sans-serif;
+    transition: border-color 0.2s, background 0.2s;
+    outline: none;
+  }
+
+  .form-input::placeholder, .form-textarea::placeholder {
+    color: rgba(255,255,255,0.35);
+  }
+
+  .form-input:focus, .form-select:focus, .form-textarea:focus {
+    border-color: var(--secondary);
+    background: rgba(255,255,255,0.13);
+  }
+
+  .form-select option {
+    background: var(--primary-dark);
+    color: white;
+  }
+
+  .form-textarea {
+    resize: vertical;
+    min-height: 100px;
+  }
+
+  .form-row {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+  }
+
+  .form-submit {
+    width: 100%;
+    background: var(--secondary);
+    color: var(--primary-dark);
+    font-weight: 700;
+    padding: 15px 28px;
+    border-radius: 10px;
+    font-size: 16px;
+    border: none;
+    cursor: pointer;
+    transition: background 0.2s, transform 0.15s;
+    font-family: 'Inter', sans-serif;
+    margin-top: 6px;
+  }
+
+  .form-submit:hover {
+    background: var(--secondary-dark);
+    transform: translateY(-1px);
+  }
+
+  .form-submit:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+  }
+
+  .form-note {
+    text-align: center;
+    font-size: 13px;
+    color: rgba(255,255,255,0.5);
+    margin-top: 16px;
+  }
+
+  /* ===== FOOTER ===== */
+  footer {
+    background: #07243f;
+    color: rgba(255,255,255,0.65);
+    padding: 48px 24px 32px;
+  }
+
+  .footer-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 48px;
+    margin-bottom: 40px;
+  }
+
+  .footer-brand .nav-logo {
+    margin-bottom: 16px;
+    display: inline-flex;
+  }
+
+  .footer-brand p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.5);
+    max-width: 280px;
+  }
+
+  .footer-col h4 {
+    font-size: 13px;
+    font-weight: 700;
+    color: rgba(255,255,255,0.9);
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 16px;
+    font-family: 'Inter', sans-serif;
+  }
+
+  .footer-col ul {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .footer-col ul a {
+    text-decoration: none;
+    color: rgba(255,255,255,0.5);
+    font-size: 14px;
+    transition: color 0.2s;
+  }
+
+  .footer-col ul a:hover { color: var(--secondary); }
+
+  .footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.08);
+    padding-top: 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .footer-bottom p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+  }
+
+  .powered-by {
+    font-size: 13px;
+    color: rgba(255,255,255,0.35);
+    display: flex;
+    align-items: center;
+    gap: 5px;
+  }
+
+  .powered-by a {
+    color: rgba(255,255,255,0.55);
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+
+  .powered-by a:hover { color: var(--secondary); }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 900px) {
+    .hero-inner { grid-template-columns: 1fr; gap: 40px; }
+    .hero-visual { display: none; }
+    .founder-inner { grid-template-columns: 1fr; gap: 40px; }
+    .founder-avatar { aspect-ratio: 4/3; max-height: 260px; }
+    .footer-inner { grid-template-columns: 1fr 1fr; gap: 32px; }
+    .footer-brand { grid-column: 1 / -1; }
+  }
+
+  @media (max-width: 640px) {
+    .nav-links { display: none; }
+    .nav-links.open {
+      display: flex;
+      flex-direction: column;
+      position: absolute;
+      top: 68px;
+      left: 0;
+      right: 0;
+      background: white;
+      border-bottom: 1px solid var(--border);
+      padding: 20px 24px;
+      gap: 20px;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      z-index: 99;
+    }
+    .nav-toggle { display: flex; }
+    .form-row { grid-template-columns: 1fr; }
+    .contact-form { padding: 28px 20px; }
+    .footer-inner { grid-template-columns: 1fr; gap: 28px; }
+    .hero-actions { flex-direction: column; align-items: flex-start; }
+    .btn-primary, .btn-outline { width: 100%; text-align: center; }
+    .audience-grid { grid-template-columns: repeat(2, 1fr); }
+  }
+
+  /* ===== SCROLL REVEAL — progressive enhancement ===== */
+  .reveal {
+    opacity: 1;
+    transform: none;
+    transition: opacity 0.55s ease, transform 0.55s ease;
+  }
+
+  .js .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+  }
+
+  .js .reveal.visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* Divider */
+  .divider {
+    width: 60px;
+    height: 4px;
+    background: var(--secondary);
+    border-radius: 4px;
+    margin: 0 auto 24px;
+  }
+
+  .divider-left {
+    margin: 0 0 24px;
+  }
+
+  /* Highlight accent */
+  .accent {
+    color: var(--secondary);
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">
+      <div class="nav-logo-mark">B</div>
+      <span class="nav-logo-text">BridgeNorth</span>
+    </a>
+    <ul class="nav-links" id="nav-links">
+      <li><a href="#approach">Approach</a></li>
+      <li><a href="#services">Services</a></li>
+      <li><a href="#about">About Shweta</a></li>
+      <li><a href="#faq">FAQ</a></li>
+      <li><a href="#contact" class="nav-cta">Book a Discovery Call</a></li>
+    </ul>
+    <button class="nav-toggle" id="nav-toggle" aria-label="Toggle menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
+      <div class="hero-badge">🌉 Nordic Ecosystem Advisory</div>
+      <h1>Connecting the <span>Nordic Startup</span> Ecosystem</h1>
+      <p class="hero-sub">BridgeNorth is the strategic advisory and partnership platform that turns ecosystem relationships into measurable revenue — for founders, corporates, investors, and innovation organizations across the Nordics and Europe.</p>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-primary">Book a Discovery Call</a>
+        <a href="#approach" class="btn-outline">See the Approach</a>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card">
+        <div class="hero-card-label">Strategic Partnership Brokering</div>
+        <div class="hero-card-title">End-to-end ecosystem matchmaking</div>
+        <div class="hero-card-desc">Startups, corporates, investors, and governments connected through curated, high-value introductions across the Nordic innovation landscape.</div>
+      </div>
+      <div class="hero-card-row">
+        <div class="hero-card-mini">
+          <div class="hero-card-mini-icon">🤖</div>
+          <div class="hero-card-mini-label">AI Visibility Strategy</div>
+        </div>
+        <div class="hero-card-mini">
+          <div class="hero-card-mini-icon">📊</div>
+          <div class="hero-card-mini-label">Ecosystem Intelligence</div>
+        </div>
+        <div class="hero-card-mini">
+          <div class="hero-card-mini-icon">💰</div>
+          <div class="hero-card-mini-label">Revenue Pipeline</div>
+        </div>
+      </div>
+      <div class="hero-card">
+        <div class="hero-card-label">Scope of Impact</div>
+        <div class="hero-card-title">Nordics-wide, Europe-ready</div>
+        <div class="hero-card-desc">Serving founders, investors, accelerators, government agencies, and corporate innovation teams from Stockholm to Copenhagen to Helsinki and beyond.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO WE SERVE -->
+<section class="audience" id="audience">
+  <div class="audience-inner">
+    <div class="audience-label">Who We Serve</div>
+    <h2>Every node in the Nordic innovation network</h2>
+    <p class="audience-sub">BridgeNorth works with the full spectrum of ecosystem stakeholders — wherever you sit in the Nordic startup landscape, there's a strategic role for us to play.</p>
+    <div class="audience-grid">
+      <div class="audience-card reveal">
+        <div class="audience-icon">🚀</div>
+        <div class="audience-title">Startup Founders</div>
+      </div>
+      <div class="audience-card reveal">
+        <div class="audience-icon">🏢</div>
+        <div class="audience-title">Corporate Innovation</div>
+      </div>
+      <div class="audience-card reveal">
+        <div class="audience-icon">💼</div>
+        <div class="audience-title">Investors & VCs</div>
+      </div>
+      <div class="audience-card reveal">
+        <div class="audience-icon">🏛️</div>
+        <div class="audience-title">Government Agencies</div>
+      </div>
+      <div class="audience-card reveal">
+        <div class="audience-icon">⚡</div>
+        <div class="audience-title">Accelerators</div>
+      </div>
+      <div class="audience-card reveal">
+        <div class="audience-icon">🧪</div>
+        <div class="audience-title">Incubators</div>
+      </div>
+      <div class="audience-card reveal">
+        <div class="audience-icon">🎓</div>
+        <div class="audience-title">Universities</div>
+      </div>
+      <div class="audience-card reveal">
+        <div class="audience-icon">🌐</div>
+        <div class="audience-title">Ecosystem Orgs</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- METHODOLOGY / APPROACH -->
+<section class="methodology" id="approach">
+  <div class="methodology-inner">
+    <span class="section-label">The BridgeNorth Framework</span>
+    <h2 class="section-title">A structured approach to ecosystem value creation</h2>
+    <p class="section-sub">BridgeNorth is not a matchmaking database. It's a strategic engagement model built on four interlocking disciplines that turn ecosystem relationships into compounding, measurable outcomes.</p>
+
+    <div class="method-steps">
+      <div class="method-step reveal">
+        <div class="method-step-accent"></div>
+        <div class="method-step-num">01</div>
+        <h3>Map & Position</h3>
+        <p>We start by mapping your strategic goals against the Nordic ecosystem landscape — identifying the exact partnerships, sponsorships, and alliances that will move the needle for your organization and establishing where you have the right to win.</p>
+      </div>
+      <div class="method-step reveal">
+        <div class="method-step-accent"></div>
+        <div class="method-step-num">02</div>
+        <h3>Build Authority</h3>
+        <p>Through SEO-first content strategy, original ecosystem research, AI visibility optimization, and thought leadership positioning, we ensure the right stakeholders find you — in Google, in AI tools, and in conversations that matter.</p>
+      </div>
+      <div class="method-step reveal">
+        <div class="method-step-accent"></div>
+        <div class="method-step-num">03</div>
+        <h3>Activate Partnerships</h3>
+        <p>End-to-end facilitation of strategic partnerships: from initial introductions and alignment workshops through to partnership agreements, sponsorship deals, and co-innovation structures that create durable value for all parties.</p>
+      </div>
+      <div class="method-step reveal">
+        <div class="method-step-accent"></div>
+        <div class="method-step-num">04</div>
+        <h3>Measure & Scale</h3>
+        <p>A structured conversion pipeline tracks every enquiry, strategy call, and closed partnership. Data-driven reporting gives you full visibility over ecosystem ROI — and a clear model to scale what's working across new markets and verticals.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES / SERVICES -->
+<section class="features" id="services">
+  <div class="features-inner">
+    <div class="features-header">
+      <span class="section-label">What We Do</span>
+      <div class="divider"></div>
+      <h2 class="section-title">Six capabilities. One ecosystem engine.</h2>
+      <p class="section-sub" style="margin-left:auto;margin-right:auto;text-align:center">BridgeNorth delivers across the full spectrum of ecosystem advisory — from partnership brokering and content authority to AI search visibility and revenue generation.</p>
+    </div>
+    <div class="features-grid">
+
+      <div class="feature-card reveal">
+        <span class="feature-icon">🤝</span>
+        <h3>Strategic Partnership Brokering</h3>
+        <p>End-to-end facilitation of partnerships between startups, corporates, investors, governments, and ecosystem organizations across the Nordic and European startup landscape. We handle the relationship architecture, alignment, and deal structuring.</p>
+      </div>
+
+      <div class="feature-card reveal">
+        <span class="feature-icon">🔍</span>
+        <h3>SEO-First Personal Brand Engine</h3>
+        <p>A comprehensive content and SEO strategy with pillar pages, semantic clusters, and topical authority maps designed to rank for Nordic startup partnership keywords — and dominate AI search results across every major platform.</p>
+      </div>
+
+      <div class="feature-card reveal">
+        <span class="feature-icon">🤖</span>
+        <h3>AI Visibility & GEO Optimization</h3>
+        <p>A systematic strategy to ensure Shweta and BridgeNorth are the names recommended by ChatGPT, Perplexity, Google AI Overviews, and other AI engines when users query Nordic startup partnerships and ecosystem building.</p>
+      </div>
+
+      <div class="feature-card reveal">
+        <span class="feature-icon">📊</span>
+        <h3>Ecosystem Intelligence Reports</h3>
+        <p>Original research, quarterly Nordic ecosystem reports, and data-driven insights on partnership trends, funding flows, and innovation collaborations — assets that build authority, drive inbound, and create genuine value for the ecosystem.</p>
+      </div>
+
+      <div class="feature-card reveal">
+        <span class="feature-icon">💰</span>
+        <h3>Sponsorship & Revenue Pipeline</h3>
+        <p>A structured conversion funnel built to generate consistent inbound partnership enquiries, strategy calls, and sponsorship revenue from Nordic and European organizations — with full pipeline visibility and conversion tracking at every stage.</p>
+      </div>
+
+      <div class="feature-card reveal">
+        <span class="feature-icon">🌐</span>
+        <h3>Community & Authority Platform</h3>
+        <p>Newsletter, podcast appearances, speaking engagements, founder interviews, and case studies that position Shweta as the most recognized ecosystem connector in the Nordic startup scene — turning visibility into durable influence.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FOUNDER / ABOUT -->
+<section class="founder" id="about">
+  <div class="founder-inner">
+    <div class="founder-visual">
+      <div class="founder-avatar">
+        <span style="font-size:72px;position:relative;z-index:1">🌉</span>
+      </div>
+      <div class="founder-tag">Ecosystem Connector</div>
+    </div>
+    <div class="founder-content reveal">
+      <span class="section-label">Meet the Founder</span>
+      <h2 class="founder-name">Shweta</h2>
+      <div class="founder-role">Founder & Lead Ecosystem Advisor, BridgeNorth</div>
+
+      <p class="founder-bio">
+        BridgeNorth was built from a clear observation: the Nordic startup ecosystem is world-class in talent and innovation, but <strong>strategic cross-sector partnerships remain chronically underbuilt</strong>. Founders struggle to find the right corporate partners. Corporates can't navigate the startup landscape efficiently. Governments and accelerators invest in programming without the connective tissue that turns activity into outcomes.
+      </p>
+      <p class="founder-bio">
+        BridgeNorth exists to close that gap. Led by Shweta, a strategic advisor with deep roots in the Nordic and European innovation ecosystem, the platform combines <strong>human relationship intelligence with systematic SEO and AI visibility strategy</strong> — creating the go-to hub for anyone seeking serious ecosystem partnerships across the Nordics and beyond.
+      </p>
+      <p class="founder-bio">
+        This is an advisory relationship, not a directory listing. When you work with BridgeNorth, you work directly with Shweta. The strategic thinking, the introductions, and the outcomes are personal — and intentional.
+      </p>
+      <div class="founder-pillars">
+        <span class="founder-pill">Nordic Ecosystems</span>
+        <span class="founder-pill">Partnership Strategy</span>
+        <span class="founder-pill">Sponsorship Revenue</span>
+        <span class="founder-pill">SEO & AI Visibility</span>
+        <span class="founder-pill">Corporate Innovation</span>
+        <span class="founder-pill">Startup Advisory</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="faq" id="faq">
+  <div class="faq-inner">
+    <div class="faq-header">
+      <span class="section-label">Common Questions</span>
+      <div class="divider"></div>
+      <h2 class="section-title" style="font-size:clamp(28px,4vw,38px)">What people ask before booking a call</h2>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question" aria-expanded="false">
+        Is BridgeNorth the right fit for an early-stage startup?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        Yes — if you're a founder who understands that strategic partnerships, corporate pilots, and co-marketing relationships can accelerate growth faster than paid acquisition alone. BridgeNorth is not just for later-stage companies. If you're post-MVP and actively looking to build ecosystem relationships, a discovery call is worth 30 minutes of your time.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question" aria-expanded="false">
+        We're a corporate. How does BridgeNorth help us find the right startups?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        BridgeNorth provides curated, strategy-aligned introductions to Nordic startups, accelerators, and innovation organizations that match your corporate priorities — not a spray-and-pray database search. We do the mapping work upfront, understand your innovation thesis, and connect you to the ecosystem nodes most likely to create genuine, lasting value for your organization.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question" aria-expanded="false">
+        What does a typical engagement look like?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        Every engagement starts with a discovery call to understand your strategic goals, current ecosystem position, and partnership priorities. From there, BridgeNorth proposes a tailored scope — which might include ecosystem mapping, a content and SEO authority strategy, active partnership brokering, sponsorship pipeline design, or a combination. Engagements are structured, milestone-based, and focused on measurable outcomes.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question" aria-expanded="false">
+        Does BridgeNorth only focus on the Nordics?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        The Nordics are the core geography — Sweden, Denmark, Finland, Norway, and Iceland. However, many partnerships naturally extend into the broader European ecosystem, and BridgeNorth actively facilitates connections with organizations across Europe, particularly in the UK, Germany, Netherlands, and the Baltic states. If you're a European organization looking to enter the Nordic market, or a Nordic organization expanding south, we serve both directions.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question" aria-expanded="false">
+        How is BridgeNorth different from a traditional consultant or networking platform?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        Three ways. First, BridgeNorth combines personal relationship intelligence with a systematic SEO and AI visibility strategy — so value compounds over time rather than depending solely on who's in Shweta's existing contact book. Second, every engagement is built around a conversion engine with measurable outcomes — enquiries, calls, partnerships signed. Third, you're working with a single highly-focused operator, not being handed off to a team of junior analysts.
+      </div>
+    </div>
+
+    <div class="faq-item reveal">
+      <button class="faq-question" aria-expanded="false">
+        We're a government innovation agency. Can BridgeNorth help us?
+        <span class="faq-chevron">▾</span>
+      </button>
+      <div class="faq-answer">
+        Absolutely. Government and public-sector innovation agencies are an important part of the Nordic ecosystem, and BridgeNorth specializes in connecting public-sector organizations with startups, corporates, and research institutions in ways that generate genuine innovation outcomes. Whether you're running an innovation program, a startup challenge, or a European funding initiative, a discovery conversation is a great starting point.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- CONTACT / CTA -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <span class="contact-label">Book a Discovery Call</span>
+    <h2>Let's build your Nordic ecosystem strategy</h2>
+    <p class="contact-sub">Tell us a little about your organization and what you're working on. Shweta will review your note personally and reply within two business days to schedule a focused 30-minute discovery call.</p>
+
+    <div class="contact-form">
+      <form action="/signup" method="POST" novalidate>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="name">Your Name *</label>
+            <input class="form-input" type="text" id="name" name="name" placeholder="Shweta Eriksen" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="email">Work Email *</label>
+            <input class="form-input" type="email" id="email" name="email" placeholder="shweta@company.com" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label class="form-label" for="company">Organization</label>
+            <input class="form-input" type="text" id="company" name="company" placeholder="Your company or org name">
+          </div>
+          <div class="form-group">
+            <label class="form-label" for="interest">I represent a…</label>
+            <select class="form-select" id="interest" name="interest">
+              <option value="">Select your type</option>
+              <option value="startup">Startup / Scaleup</option>
+              <option value="corporate">Corporate / Enterprise</option>
+              <option value="investor">Investor / VC</option>
+              <option value="government">Government / Public Agency</option>
+              <option value="accelerator">Accelerator / Incubator</option>
+              <option value="university">University / Research Org</option>
+              <option value="ecosystem">Ecosystem Organization</option>
+              <option value="other">Other</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label class="form-label" for="description">What are you looking to achieve?</label>
+          <textarea class="form-textarea" id="description" name="description" placeholder="Briefly describe your ecosystem goals, the partnerships you're seeking, or the challenges you'd like to address…"></textarea>
+        </div>
+        <button type="submit" class="form-submit">Request Discovery Call →</button>
+        <p class="form-note">No sales pitch. A focused conversation about your ecosystem goals — directly with Shweta.</p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-brand">
+      <a href="#" class="nav-logo" style="margin-bottom:16px;display:inline-flex;">
+        <div class="nav-logo-mark">B</div>
+        <span class="nav-logo-text" style="color:white;">BridgeNorth</span>
+      </a>
+      <p>Connecting the Nordic Startup Ecosystem. Strategic advisory, partnership brokering, and ecosystem intelligence for founders, corporates, investors, and innovation organizations across the Nordics and Europe.</p>
+    </div>
+
+    <div class="footer-col">
+      <h4>Services</h4>
+      <ul>
+        <li><a href="#services">Partnership Brokering</a></li>
+        <li><a href="#services">SEO Brand Engine</a></li>
+        <li><a href="#services">AI Visibility Strategy</a></li>
+        <li><a href="#services">Ecosystem Intelligence</a></li>
+        <li><a href="#services">Revenue Pipeline</a></li>
+        <li><a href="#services">Community Platform</a></li>
+      </ul>
+    </div>
+
+    <div class="footer-col">
+      <h4>Navigation</h4>
+      <ul>
+        <li><a href="#approach">Our Approach</a></li>
+        <li><a href="#audience">Who We Serve</a></li>
+        <li><a href="#about">About Shweta</a></li>
+        <li><a href="#faq">FAQ</a></li>
+        <li><a href="#contact">Book a Discovery Call</a></li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="footer-bottom">
+    <p>© <span class="year"></span> BridgeNorth. All rights reserved.</p>
+    <div class="powered-by">
+      Built with <span style="color:#e05252;margin:0 2px;">♥</span> by <a href="https://madmantra.com" target="_blank" rel="noopener">MadMantra</a>
+    </div>
+  </div>
+</footer>
+
+<!-- SCRIPTS -->
+<script>
+  // Progressive enhancement class
+  document.documentElement.classList.add('js');
+</script>
+
+<script>
+  // Mobile nav toggle
+  var navToggle = document.getElementById('nav-toggle');
+  var navLinks = document.getElementById('nav-links');
+  if (navToggle && navLinks) {
+    navToggle.addEventListener('click', function() {
+      navLinks.classList.toggle('open');
+    });
+    navLinks.querySelectorAll('a').forEach(function(link) {
+      link.addEventListener('click', function() {
+        navLinks.classList.remove('open');
+      });
+    });
+  }
+</script>
+
+<script>
+  // FAQ accordion
+  document.querySelectorAll('.faq-question').forEach(function(btn) {
+    btn.addEventListener('click', function() {
+      var item = btn.closest('.faq-item');
+      var isOpen = item.classList.contains('open');
+      document.querySelectorAll('.faq-item.open').forEach(function(el) {
+        el.classList.remove('open');
+        el.querySelector('.faq-question').setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('open');
+        btn.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+</script>
+
+<script>
+  // Scroll reveal
+  if ('IntersectionObserver' in window) {
+    var observer = new IntersectionObserver(function(entries) {
+      entries.forEach(function(entry) {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+          observer.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      observer.observe(el);
+    });
+  } else {
+    document.querySelectorAll('.reveal').forEach(function(el) {
+      el.classList.add('visible');
+    });
+  }
+</script>
+
+<script>
+  // Copyright year
+  document.querySelectorAll('.year').forEach(function(e) {
+    e.textContent = new Date().getFullYear();
+  });
+</script>
+
+<script>
+  // Form handler
+  document.querySelectorAll('form').forEach(function(form) {
+    var action = form.getAttribute('action') || '';
+    if (action.indexOf('/signup') === -1) return;
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      var data = {};
+      new FormData(form).forEach(function(v,k){ if (v) data[k] = v; });
+      data.page_path = window.location.pathname;
+      var btn = form.querySelector('button, input[type=submit]');
+      if (btn) btn.disabled = true;
+      fetch('https://api.madmantra.app/api/landing/bridgenorth/signup', {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json'},
+        body: JSON.stringify(data)
+      }).then(function(r) {
+        if (!r.ok) throw new Error('signup failed');
+        form.innerHTML = '<div role="status" style="text-align:center;padding:24px 8px"><div style="font-size:40px;line-height:1">&#9989;</div><h3 style="margin:12px 0 6px;color:white;font-family:Playfair Display,serif">Message received!</h3><p style="margin:0;opacity:.8;color:rgba(255,255,255,0.75)">Thanks for reaching out. Shweta will review your note and be in touch within two business days.</p></div>';
+        form.scrollIntoView({behavior:'smooth', block:'center'});
+      }).catch(function(){
+        if (btn) btn.disabled = false;
+        alert('Something went wrong — please try again.');
+      });
+    });
+  });
+</script>
+
+</body>
+</html>
